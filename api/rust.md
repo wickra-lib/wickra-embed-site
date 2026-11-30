@@ -4,7 +4,7 @@ The `#![no_std]` crate. Every indicator is a fixed-size, allocation-free state
 machine you update one tick at a time.
 
 ```bash
-cargo add embed-core
+cargo add wickra-embed-core
 ```
 
 ```rust

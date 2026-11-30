@@ -12,3 +12,15 @@ wickra-embed is the no-alloc, bare-metal distillation of the Wickra core. The v0
 ## Ecosystem
 - [Wickra](https://wickra.org): The full std streaming-indicator library wickra-embed distills.
 - [Docs](https://docs.wickra.org): Documentation for the Wickra core.
+
+## Pages
+
+- [Demo](https://embed.wickra.org/demo): the indicator core running in the browser.
+- [Benchmarks](https://embed.wickra.org/benchmarks): measured cost, with the commands that reproduce it.
+- [About](https://embed.wickra.org/about): what it is, who it is for, how it is built.
+- [wickra-embed for Rust](https://embed.wickra.org/api/rust): install line and a first example.
+- [wickra-embed for C and C++](https://embed.wickra.org/api/c): install line and a first example.
+
+## Ecosystem
+
+- [Wickra ecosystem](https://wickra.org/llms.txt): the core library, its documentation and all products built on it.

@@ -4,7 +4,7 @@ title: wickra-embed — no_std indicators for bare metal
 titleTemplate: false
 
 hero:
-  name: "wickra-embed"
+  name: "wickra-embed "
   text: "Indicators where there is no OS."
   tagline: "Allocation-free, #![no_std] streaming indicators for bare-metal and HFT — O(1) with bounded latency, fixed-capacity buffers, no heap. Byte-for-byte identical to wickra-core."
   image:
@@ -44,7 +44,7 @@ features:
 
 <script setup>
 const installTabs = [
-  { label: 'Rust', lang: 'bash', code: 'cargo add embed-core' },
+  { label: 'Rust', lang: 'bash', code: 'cargo add wickra-embed-core' },
   { label: 'C',    lang: 'bash', code: '# prebuilt wickra_embed.h + static library per target:\n# github.com/wickra-lib/wickra-embed/releases' },
 ]
 
