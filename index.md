@@ -10,6 +10,8 @@ hero:
   image:
     src: /wickra-mark.svg
     alt: wickra-embed
+    width: 320
+    height: 320
   actions:
     - theme: brand
       text: View on GitHub
