@@ -1,4 +1,6 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
+import { applySeo, productSite, sitemapItems } from './seo'
 import wasm from 'vite-plugin-wasm'
 import topLevelAwait from 'vite-plugin-top-level-await'
 
@@ -29,24 +31,28 @@ const structuredData = {
       operatingSystem: 'Bare metal, RTOS, Windows, macOS, Linux',
       programmingLanguage: ['Rust', 'C', 'C++'],
       description:
-        'Allocation-free, no_std streaming indicators for bare-metal and HFT — byte-for-byte identical to wickra-core. The no-alloc, bare-metal distillation of the Wickra core.',
+        'Allocation-free, no_std streaming indicators for bare-metal and HFT — byte-for-byte identical to wickra-core, the no-alloc distillation of the Wickra core.',
       license: 'https://github.com/wickra-lib/wickra-embed#license',
       publisher: { '@id': 'https://embed.wickra.org/#organization' },
     },
   ],
 }
 
+// Per-page canonical, title, description, og/twitter tags and JSON-LD; thin
+// API/security/privacy pages leave the index. See seo.ts.
+const SEO = productSite('https://embed.wickra.org', 'wickra-embed')
+
 export default defineConfig({
   title: 'wickra-embed',
   description:
-    'Allocation-free, no_std streaming indicators for bare-metal and HFT — byte-for-byte identical to wickra-core. The no-alloc, bare-metal distillation of the Wickra core.',
+    'Allocation-free, no_std streaming indicators for bare-metal and HFT — byte-for-byte identical to wickra-core, the no-alloc distillation of the Wickra core.',
   lang: 'en-US',
   cleanUrls: true,
 
   // Served at the domain root (embed.wickra.org via Cloudflare Pages).
   base: '/',
 
-  sitemap: { hostname: 'https://embed.wickra.org' },
+  sitemap: { hostname: 'https://embed.wickra.org', transformItems: sitemapItems },
 
   // README.md is repo documentation, not a site page — keep it out of the build.
   srcExclude: ['README.md'],
@@ -60,34 +66,24 @@ export default defineConfig({
     ['link', { rel: 'manifest', href: '/site.webmanifest' }],
     ['meta', { name: 'theme-color', content: '#0ea5e9' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:title', content: 'wickra-embed — no_std indicators for bare metal' }],
-    [
-      'meta',
-      {
-        property: 'og:description',
-        content:
-          'O(1), allocation-free streaming indicators for microcontrollers and HFT co-processors, byte-identical to wickra-core.',
-      },
-    ],
-    ['meta', { property: 'og:image', content: 'https://embed.wickra.org/og-banner.webp' }],
+    ['meta', { property: 'og:image', content: 'https://embed.wickra.org/og-card.jpg' }],
+    ['meta', { property: 'og:image:type', content: 'image/jpeg' }],
+    ['meta', { property: 'og:image:width', content: '1200' }],
+    ['meta', { property: 'og:image:height', content: '630' }],
+    ['meta', { property: 'og:image:alt', content: 'wickra-embed — Indicators where there is no OS.' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:image', content: 'https://embed.wickra.org/og-banner.webp' }],
+    ['meta', { name: 'twitter:image', content: 'https://embed.wickra.org/og-card.jpg' }],
+    ['meta', { name: 'twitter:image:alt', content: 'wickra-embed — Indicators where there is no OS.' }],
     ['script', { type: 'application/ld+json' }, JSON.stringify(structuredData)],
   ],
 
-  transformPageData(pageData) {
-    const path = pageData.relativePath.replace(/(?:index)?\.md$/, '')
-    const canonical = `https://embed.wickra.org/${path}`
-    pageData.frontmatter.head ??= []
-    pageData.frontmatter.head.push(
-      ['link', { rel: 'canonical', href: canonical }],
-      ['meta', { property: 'og:url', content: canonical }],
-    )
+  transformPageData(pageData, ctx) {
+    applySeo(pageData, ctx, SEO)
   },
 
   themeConfig: {
     siteTitle: 'wickra-embed',
-    logo: { src: '/wickra-mark.svg', alt: 'wickra-embed' },
+    logo: { src: '/wickra-mark.svg', alt: 'wickra-embed', width: 30, height: 30 },
     logoLink: 'https://wickra.org/',
 
     nav: [
@@ -98,15 +94,15 @@ export default defineConfig({
       {
         text: 'API',
         items: [
-          { text: 'Rust', link: '/api/rust' },
-          { text: 'C / C++', link: '/api/c' },
+          { text: 'Rust API', link: '/api/rust' },
+          { text: 'C / C++ API', link: '/api/c' },
         ],
       },
       { text: 'GitHub', link: 'https://github.com/wickra-lib/wickra-embed' },
       {
         text: 'Links',
         items: [
-          { text: 'crates.io', link: 'https://crates.io/crates/embed-core' },
+          { text: 'crates.io', link: 'https://crates.io/crates/wickra-embed-core' },
           { text: 'C ABI (releases)', link: 'https://github.com/wickra-lib/wickra-embed/releases' },
         ],
       },
@@ -186,8 +182,8 @@ export default defineConfig({
         {
           text: 'Interfaces',
           items: [
-            { text: 'Rust', link: '/api/rust' },
-            { text: 'C / C++', link: '/api/c' },
+            { text: 'Rust API', link: '/api/rust' },
+            { text: 'C / C++ API', link: '/api/c' },
           ],
         },
       ],
@@ -203,11 +199,23 @@ export default defineConfig({
   },
 
   markdown: {
+    // No permalink anchor in the H1: its zero-width-space symbol became part of
+    // the heading text that search engines read.
+    anchor: { level: [2, 3, 4, 5, 6] },
     theme: { light: 'github-light', dark: 'github-dark' },
     lineNumbers: false,
   },
 
   vite: {
+    resolve: {
+      // The home page's root as a <main> landmark (theme/HomeMain.vue).
+      alias: [
+        {
+          find: /^.*\/VPHome\.vue$/,
+          replacement: fileURLToPath(new URL('./theme/HomeMain.vue', import.meta.url)),
+        },
+      ],
+    },
     // wickra-wasm is a wasm-pack `--target bundler` build: its JS glue does
     // `import * as wasm from './wickra_wasm_bg.wasm'` and expects the bundler
     // to instantiate the module and expose its exports. vite-plugin-wasm does
