@@ -31,7 +31,7 @@ const badges = [
   { alt: 'CodeQL', slug: 'codeql', src: `${PROFILE}/codeql.svg`, href: 'https://github.com/wickra-lib/wickra-embed/actions/workflows/codeql.yml' },
   { alt: 'codecov', slug: 'codecov', src: `${PROFILE}/codecov.svg`, href: 'https://codecov.io/gh/wickra-lib/wickra-embed' },
   { alt: 'GitHub release', slug: 'release', src: 'https://img.shields.io/github/v/release/wickra-lib/wickra-embed?logo=github&color=green', href: 'https://github.com/wickra-lib/wickra-embed/releases/latest' },
-  { alt: 'crates.io', slug: 'crates', src: 'https://img.shields.io/crates/v/embed-core.svg?logo=rust&color=orange', href: 'https://crates.io/crates/embed-core' },
+  { alt: 'crates.io', slug: 'crates', src: 'https://img.shields.io/crates/v/wickra-embed-core.svg?logo=rust&color=orange', href: 'https://crates.io/crates/wickra-embed-core' },
   { alt: 'License: MIT OR Apache-2.0', slug: 'license', src: `${PROFILE}/license.svg`, href: 'https://github.com/wickra-lib/wickra-embed#license' },
   { alt: 'OpenSSF Scorecard', slug: 'scorecard', src: `${PROFILE}/scorecard.svg`, href: 'https://scorecard.dev/viewer/?uri=github.com/wickra-lib/wickra-embed' },
   { alt: 'OpenSSF Best Practices', slug: 'best-practices', src: `${PROFILE}/best-practices.svg`, href: 'https://www.bestpractices.dev/' },
