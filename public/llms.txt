@@ -6,7 +6,7 @@ wickra-embed is the no-alloc, bare-metal distillation of the Wickra core. The v0
 
 ## Source and packages
 - [GitHub](https://github.com/wickra-lib/wickra-embed): Source, issues, and releases.
-- [crates.io](https://crates.io/crates/embed-core): Rust no_std crate.
+- [crates.io](https://crates.io/crates/wickra-embed-core): Rust no_std crate.
 - [C ABI](https://github.com/wickra-lib/wickra-embed/releases): Prebuilt header + static library.
 
 ## Ecosystem
@@ -15,7 +15,6 @@ wickra-embed is the no-alloc, bare-metal distillation of the Wickra core. The v0
 
 ## Pages
 
-- [Demo](https://embed.wickra.org/demo): the indicator core running in the browser.
 - [Benchmarks](https://embed.wickra.org/benchmarks): measured cost, with the commands that reproduce it.
 - [About](https://embed.wickra.org/about): what it is, who it is for, how it is built.
 - [wickra-embed for Rust](https://embed.wickra.org/api/rust): install line and a first example.

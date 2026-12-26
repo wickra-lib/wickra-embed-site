@@ -9,7 +9,7 @@
 
 ---
 
-Source for the Wickra Embed site (**[embed.wickra.org](https://embed.wickra.org)**): hero, per-language API overviews, benchmarks and the in-browser indicator demo.
+Source for the Wickra Embed site (**[embed.wickra.org](https://embed.wickra.org)**): hero, per-language API overviews and benchmarks.
 Built with [VitePress](https://vitepress.dev).
 
 The structure mirrors [webpage](https://github.com/wickra-lib/webpage)
@@ -27,14 +27,9 @@ npm run build    # production build (also fails on dead internal links)
 npm run preview  # preview the production build
 ```
 
-The demo page loads the published [`wickra-wasm`](https://www.npmjs.com/package/wickra-wasm)
-bundle from npm — the indicator core the product is built on — so it runs the real
-indicators in the browser.
-
 ## What is kept current by workflow
 
 - **The released version** — the version menu in the nav — is pulled hourly from [wickra-embed's latest release](https://github.com/wickra-lib/wickra-embed/releases/latest) by `sync-from-embed.yml`.
-- **The demo's `wickra-wasm` bundle** follows the core's latest release, refreshed by the same workflow (package.json and the lockfile together).
 - **The status badges** in the footer are snapshots refreshed hourly by `refresh-badges.yml`; the SVGs in `public/badges/` are generated, not edited.
 
 Everything else — the copy, the API pages, the benchmark figures (from the repository's `BENCHMARKS.md`) — is edited here by hand.

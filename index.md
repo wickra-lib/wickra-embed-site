@@ -38,7 +38,7 @@ features:
     details: "The v0.1 line ships 5 indicators — five verified no-alloc primitives — Sma, Ema, Rsi, Atr and Roc — the distillation of the wickra-core math down to what runs with no heap."
   - icon: 🦀
     title: Rust core + C ABI
-    details: "A Rust #![no_std] crate (embed-core) plus a C ABI header and static library, so it drops into a Rust firmware project or any C / C++ toolchain for an MCU or FPGA soft-core."
+    details: "A Rust #![no_std] crate (wickra-embed-core) plus a C ABI header and static library, so it drops into a Rust firmware project or any C / C++ toolchain for an MCU or FPGA soft-core."
   - icon: 🧪
     title: Deterministic, proven
     details: The bare-metal output matches wickra-core exactly, pinned by a parity corpus in CI. No wall-clock, no platform floats drift — the same input yields the same value everywhere.
@@ -119,5 +119,5 @@ wickra-embed is the no-alloc, bare-metal distillation of
 byte-for-byte identical to its std counterpart, so a signal computed on a
 microcontroller matches the one a server or a live chart would compute.
 
-> wickra-embed is a software library, not a trading system, and comes with no
-> warranty — use at your own risk.
+> Test a build on the target board before anything depends on it.
+> The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.
