@@ -51,9 +51,9 @@ const installTabs = [
 ]
 
 const rustCode = `#![no_std]
-use embed_core::{Sma, Indicator};
+use wickra_embed_core::{Sma, Indicator};
 
-let mut sma = Sma::new(20).expect("valid period");
+let mut sma = Sma::<20>::new();
 
 for &price in &prices {
     // O(1), allocation-free; None during warmup.
@@ -88,10 +88,10 @@ a microcontroller with a few KB of RAM, and its worst-case update latency is
 bounded.
 
 ```rust
-use embed_core::{Ema, Rsi, Indicator};
+use wickra_embed_core::{Ema, Rsi, Indicator};
 
-let mut ema = Ema::new(12).unwrap();
-let mut rsi = Rsi::new(14).unwrap();
+let mut ema = Ema::new(12);
+let mut rsi = Rsi::<14>::new();
 
 // Feed one tick; both update in O(1) with no allocation.
 let e = ema.update(price);

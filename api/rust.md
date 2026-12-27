@@ -9,11 +9,11 @@ cargo add wickra-embed-core
 
 ```rust
 #![no_std]
-use embed_core::{Sma, Ema, Rsi, Indicator};
+use wickra_embed_core::{Sma, Ema, Rsi, Indicator};
 
-let mut sma = Sma::new(20).expect("valid period");
-let mut ema = Ema::new(12).expect("valid period");
-let mut rsi = Rsi::new(14).expect("valid period");
+let mut sma = Sma::<20>::new();   // the window is part of the type: a ring of 20 slots
+let mut ema = Ema::new(12);       // no window to keep, so the period is a value
+let mut rsi = Rsi::<14>::new();
 
 for &price in &prices {
     // Each update is O(1) with no allocation; None during warmup.
