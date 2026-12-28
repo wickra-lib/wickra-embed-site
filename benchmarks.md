@@ -3,13 +3,7 @@ title: Benchmarks
 description: "wickra-embed exists to run indicator math where latency is bounded and there is no heap. Two numbers matter: the per-update cost on a host (criterion, in nanoseconds) and the…"
 ---
 
-# Benchmarks
-
-::: tip Looking for the indicator library's numbers?
-This page is about Wickra Embed. Wickra's own indicator benchmarks — the
-comparison against TA-Lib, talipp, pandas-ta and the other Rust TA crates —
-live at [wickra.org](https://wickra.org/benchmarks).
-:::
+# Wickra Embed benchmarks
 
 `wickra-embed` exists to run indicator math where latency is bounded and there is
 no heap. Two numbers matter: the **per-update cost on a host** (criterion, in
@@ -68,5 +62,3 @@ All figures are steady-state, post-warmup, single-update costs. Because every
 update is O(1) with a bounded reseed, the worst-case per-update latency is
 bounded — the property that matters for HFT and hard-real-time firmware, more than
 the mean.
-
-The numbers above are the ones in the repository's [`BENCHMARKS.md`](https://github.com/wickra-lib/wickra-embed/blob/main/BENCHMARKS.md), measured with the commands it names.

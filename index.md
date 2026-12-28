@@ -4,12 +4,14 @@ title: wickra-embed — no_std indicators for bare metal
 titleTemplate: false
 
 hero:
-  name: "wickra-embed"
+  name: "wickra-embed "
   text: "Indicators where there is no OS."
   tagline: "Allocation-free, #![no_std] streaming indicators for bare-metal and HFT — O(1) with bounded latency, fixed-capacity buffers, no heap. Byte-for-byte identical to wickra-core."
   image:
     src: /wickra-mark.svg
     alt: wickra-embed
+    width: 320
+    height: 320
   actions:
     - theme: brand
       text: View on GitHub
@@ -36,7 +38,7 @@ features:
     details: "The v0.1 line ships 5 indicators — five verified no-alloc primitives — Sma, Ema, Rsi, Atr and Roc — the distillation of the wickra-core math down to what runs with no heap."
   - icon: 🦀
     title: Rust core + C ABI
-    details: "A Rust #![no_std] crate (embed-core) plus a C ABI header and static library, so it drops into a Rust firmware project or any C / C++ toolchain for an MCU or FPGA soft-core."
+    details: "A Rust #![no_std] crate (wickra-embed-core) plus a C ABI header and static library, so it drops into a Rust firmware project or any C / C++ toolchain for an MCU or FPGA soft-core."
   - icon: 🧪
     title: Deterministic, proven
     details: The bare-metal output matches wickra-core exactly, pinned by a parity corpus in CI. No wall-clock, no platform floats drift — the same input yields the same value everywhere.
@@ -44,14 +46,14 @@ features:
 
 <script setup>
 const installTabs = [
-  { label: 'Rust', lang: 'bash', code: 'cargo add embed-core' },
+  { label: 'Rust', lang: 'bash', code: 'cargo add wickra-embed-core' },
   { label: 'C',    lang: 'bash', code: '# prebuilt wickra_embed.h + static library per target:\n# github.com/wickra-lib/wickra-embed/releases' },
 ]
 
 const rustCode = `#![no_std]
-use embed_core::{Sma, Indicator};
+use wickra_embed_core::{Sma, Indicator};
 
-let mut sma = Sma::new(20).expect("valid period");
+let mut sma = Sma::<20>::new();
 
 for &price in &prices {
     // O(1), allocation-free; None during warmup.
@@ -86,10 +88,10 @@ a microcontroller with a few KB of RAM, and its worst-case update latency is
 bounded.
 
 ```rust
-use embed_core::{Ema, Rsi, Indicator};
+use wickra_embed_core::{Ema, Rsi, Indicator};
 
-let mut ema = Ema::new(12).unwrap();
-let mut rsi = Rsi::new(14).unwrap();
+let mut ema = Ema::new(12);
+let mut rsi = Rsi::<14>::new();
 
 // Feed one tick; both update in O(1) with no allocation.
 let e = ema.update(price);
@@ -117,5 +119,5 @@ wickra-embed is the no-alloc, bare-metal distillation of
 byte-for-byte identical to its std counterpart, so a signal computed on a
 microcontroller matches the one a server or a live chart would compute.
 
-> wickra-embed is a software library, not a trading system, and comes with no
-> warranty — use at your own risk.
+> Test a build on the target board before anything depends on it.
+> The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.
